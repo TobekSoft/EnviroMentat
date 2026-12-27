@@ -1,0 +1,14 @@
+[workspace]
+members = ["crates/*"]
+resolver = "3"
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+# Spec §15: no `unsafe` without asking first. `forbid` makes the compiler enforce it;
+# lifting it for one spot is a deliberate, reviewable change here.
+[workspace.lints.rust]
+unsafe_code = "forbid"

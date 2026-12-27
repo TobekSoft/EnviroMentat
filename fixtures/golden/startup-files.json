@@ -1,0 +1,755 @@
+{
+  "format": 1,
+  "view": "startup-files",
+  "host": "Local",
+  "user": "Current",
+  "filter": null,
+  "groups": [
+    {
+      "reader": {
+        "fact": "LoginShell",
+        "words": "Login shell (bash -l), in the order it reads them"
+      },
+      "in_flat_view": true,
+      "files": [
+        {
+          "path": "/etc/profile",
+          "shown_path": "/etc/profile",
+          "owner": {
+            "fact": "System",
+            "words": "System"
+          },
+          "skipped": null,
+          "lines": [
+            {
+              "line": 1,
+              "name": "PATH",
+              "setting": {
+                "value": {
+                  "Set": {
+                    "value": "/usr/local/bin:/usr/bin:/bin",
+                    "shown": "/usr/local/bin:/usr/bin:/bin",
+                    "parts": [
+                      {
+                        "Known": "/usr/local/bin:/usr/bin:/bin"
+                      }
+                    ]
+                  }
+                },
+                "sensitive": false,
+                "doubts": [],
+                "doubts_words": null
+              },
+              "only_if": null,
+              "matches": true
+            }
+          ],
+          "notes": [],
+          "sourced": []
+        },
+        {
+          "path": "/etc/profile.d/tool.sh",
+          "shown_path": "/etc/profile.d/tool.sh",
+          "owner": {
+            "fact": "App",
+            "words": "App"
+          },
+          "skipped": null,
+          "lines": [
+            {
+              "line": 2,
+              "name": "PATH",
+              "setting": {
+                "value": {
+                  "Set": {
+                    "value": "/home/u/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+                    "shown": "/home/u/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+                    "parts": [
+                      {
+                        "Known": "/home/u/.cargo/bin:/usr/local/bin:/usr/bin:/bin"
+                      }
+                    ]
+                  }
+                },
+                "sensitive": false,
+                "doubts": [],
+                "doubts_words": null
+              },
+              "only_if": null,
+              "skipped": {
+                "fact": {
+                  "NoFolder": {
+                    "path": "/home/u/.cargo/bin",
+                    "at": {
+                      "file": "/etc/profile.d/tool.sh",
+                      "line": 1
+                    }
+                  }
+                },
+                "words": "not run: the `if` at /etc/profile.d/tool.sh:1 checks for the folder ~/.cargo/bin, and there isn't one"
+              },
+              "matches": true
+            },
+            {
+              "line": 4,
+              "name": "CACHE",
+              "setting": {
+                "value": {
+                  "Set": {
+                    "value": "${XDG_CACHE_HOME:-$HOME/.cache}/tool",
+                    "shown": "${XDG_CACHE_HOME:-$HOME/.cache}/tool",
+                    "parts": [
+                      {
+                        "Unknown": {
+                          "fact": {
+                            "Unseen": "XDG_CACHE_HOME"
+                          },
+                          "words": "XDG_CACHE_HOME, or /home/u/.cache if it isn't set"
+                        }
+                      },
+                      {
+                        "Known": "/tool"
+                      }
+                    ]
+                  }
+                },
+                "sensitive": false,
+                "doubts": [
+                  {
+                    "fact": {
+                      "MayNotRun": "AndOr"
+                    },
+                    "words": "may not run: after `&&` or `||`"
+                  },
+                  {
+                    "fact": {
+                      "PartlyKnown": [
+                        {
+                          "Unseen": "XDG_CACHE_HOME"
+                        }
+                      ]
+                    },
+                    "words": "partly known: `$XDG_CACHE_HOME` isn't set by any file read here"
+                  }
+                ],
+                "doubts_words": "may not run: after `&&` or `||`; partly known: `$XDG_CACHE_HOME` isn't set by any file read here"
+              },
+              "only_if": "may not run: after `&&` or `||`",
+              "matches": true
+            }
+          ],
+          "notes": [],
+          "sourced": []
+        },
+        {
+          "path": "/home/u/.bash_login",
+          "shown_path": "~/.bash_login",
+          "owner": {
+            "fact": "Yours",
+            "words": "Yours"
+          },
+          "skipped": null,
+          "lines": [
+            {
+              "line": 2,
+              "name": "EDITOR",
+              "setting": {
+                "value": {
+                  "Set": {
+                    "value": "vim",
+                    "shown": "vim",
+                    "parts": [
+                      {
+                        "Known": "vim"
+                      }
+                    ]
+                  }
+                },
+                "sensitive": false,
+                "doubts": [],
+                "doubts_words": null
+              },
+              "only_if": null,
+              "matches": true
+            },
+            {
+              "line": 3,
+              "name": "Path",
+              "setting": {
+                "value": {
+                  "Set": {
+                    "value": "/opt/bin",
+                    "shown": "/opt/bin",
+                    "parts": [
+                      {
+                        "Known": "/opt/bin"
+                      }
+                    ]
+                  }
+                },
+                "sensitive": false,
+                "doubts": [],
+                "doubts_words": null
+              },
+              "only_if": null,
+              "matches": true
+            },
+            {
+              "line": 4,
+              "name": "GH_TOKEN",
+              "setting": {
+                "value": "Masked",
+                "sensitive": true,
+                "doubts": [],
+                "doubts_words": null
+              },
+              "only_if": null,
+              "matches": true
+            },
+            {
+              "line": 5,
+              "name": "http_proxy",
+              "setting": {
+                "value": {
+                  "Set": {
+                    "value": "http://proxy-a.example:3128",
+                    "shown": "http://proxy-a.example:3128",
+                    "parts": [
+                      {
+                        "Known": "http://proxy-a.example:3128"
+                      }
+                    ]
+                  }
+                },
+                "sensitive": false,
+                "doubts": [],
+                "doubts_words": null
+              },
+              "only_if": null,
+              "matches": true
+            },
+            {
+              "line": 6,
+              "name": "HTTP_PROXY",
+              "setting": {
+                "value": {
+                  "Set": {
+                    "value": "http://proxy-b.example:3128",
+                    "shown": "http://proxy-b.example:3128",
+                    "parts": [
+                      {
+                        "Known": "http://proxy-b.example:3128"
+                      }
+                    ]
+                  }
+                },
+                "sensitive": false,
+                "doubts": [],
+                "doubts_words": null
+              },
+              "only_if": null,
+              "matches": true
+            },
+            {
+              "line": 7,
+              "name": "NOW",
+              "setting": {
+                "value": {
+                  "Set": {
+                    "value": "$(date +%s)",
+                    "shown": "$(date +%s)",
+                    "parts": [
+                      {
+                        "Unknown": {
+                          "fact": {
+                            "Runtime": "$(date +%s)"
+                          },
+                          "words": "worked out when it runs"
+                        }
+                      }
+                    ]
+                  }
+                },
+                "sensitive": false,
+                "doubts": [
+                  {
+                    "fact": {
+                      "PartlyKnown": [
+                        {
+                          "Runtime": "$(date +%s)"
+                        }
+                      ]
+                    },
+                    "words": "partly known: `$(date +%s)` is known only when it runs"
+                  }
+                ],
+                "doubts_words": "partly known: `$(date +%s)` is known only when it runs"
+              },
+              "only_if": null,
+              "matches": true
+            },
+            {
+              "line": 9,
+              "name": "EDITOR",
+              "setting": {
+                "value": {
+                  "Set": {
+                    "value": "nano",
+                    "shown": "nano",
+                    "parts": [
+                      {
+                        "Known": "nano"
+                      }
+                    ]
+                  }
+                },
+                "sensitive": false,
+                "doubts": [],
+                "doubts_words": null
+              },
+              "only_if": null,
+              "matches": true
+            }
+          ],
+          "notes": [
+            {
+              "fact": {
+                "Line": {
+                  "line": 8,
+                  "note": {
+                    "ReadsAnotherFile": {
+                      "path": "/home/u/.bashrc",
+                      "outcome": "Followed"
+                    }
+                  }
+                }
+              },
+              "words": "Line 8: reads ~/.bashrc; what it sets is shown with it."
+            }
+          ],
+          "sourced": [
+            {
+              "line": 8,
+              "file": {
+                "path": "/home/u/.bashrc",
+                "shown_path": "~/.bashrc",
+                "owner": {
+                  "fact": "Yours",
+                  "words": "Yours"
+                },
+                "skipped": null,
+                "lines": [
+                  {
+                    "line": 3,
+                    "name": "LESS",
+                    "setting": {
+                      "value": {
+                        "Set": {
+                          "value": "-R",
+                          "shown": "-R",
+                          "parts": [
+                            {
+                              "Known": "-R"
+                            }
+                          ]
+                        }
+                      },
+                      "sensitive": false,
+                      "doubts": [],
+                      "doubts_words": null
+                    },
+                    "only_if": null,
+                    "matches": true
+                  }
+                ],
+                "notes": [
+                  {
+                    "fact": {
+                      "Line": {
+                        "line": 4,
+                        "note": {
+                          "ReadsAnotherFile": {
+                            "path": "/home/u/.missing",
+                            "outcome": "NotThere"
+                          }
+                        }
+                      }
+                    },
+                    "words": "Line 4: reads ~/.missing, which doesn't exist, so it sets nothing."
+                  }
+                ],
+                "sourced": []
+              }
+            }
+          ]
+        },
+        {
+          "path": "/home/u/.profile",
+          "shown_path": "~/.profile",
+          "owner": {
+            "fact": "Yours",
+            "words": "Yours"
+          },
+          "skipped": {
+            "fact": {
+              "NotFirstExisting": {
+                "read_instead": "~/.bash_login",
+                "among": [
+                  "~/.bash_profile",
+                  "~/.bash_login",
+                  "~/.profile"
+                ]
+              }
+            },
+            "words": "not read here: ~/.bash_login exists, and bash reads only the first of ~/.bash_profile, ~/.bash_login and ~/.profile"
+          },
+          "lines": [
+            {
+              "line": 2,
+              "name": "EDITOR",
+              "setting": {
+                "value": {
+                  "Set": {
+                    "value": "emacs",
+                    "shown": "emacs",
+                    "parts": [
+                      {
+                        "Known": "emacs"
+                      }
+                    ]
+                  }
+                },
+                "sensitive": false,
+                "doubts": [],
+                "doubts_words": null
+              },
+              "only_if": null,
+              "matches": true
+            }
+          ],
+          "notes": [],
+          "sourced": []
+        }
+      ],
+      "set_nothing": [],
+      "notes": [],
+      "problems": [
+        {
+          "fact": {
+            "kind": {
+              "TwinOfSystemName": {
+                "name": "Path",
+                "meant": "PATH",
+                "how": "Case"
+              }
+            },
+            "at": [
+              {
+                "file": "/home/u/.bash_login",
+                "line": 3
+              }
+            ]
+          },
+          "words": "`Path` differs from `PATH` only in upper and lower case, so it's a different setting: programs that read `PATH` don't see it.",
+          "grade": {
+            "fact": "LikelyMistake",
+            "words": "Likely a mistake"
+          },
+          "at": [
+            {
+              "fact": {
+                "file": "/home/u/.bash_login",
+                "line": 3
+              },
+              "words": "~/.bash_login:3"
+            }
+          ],
+          "since": null
+        },
+        {
+          "fact": {
+            "kind": {
+              "ProxyPairDisagrees": {
+                "lower": "http_proxy",
+                "upper": "HTTP_PROXY"
+              }
+            },
+            "at": [
+              {
+                "file": "/home/u/.bash_login",
+                "line": 5
+              },
+              {
+                "file": "/home/u/.bash_login",
+                "line": 6
+              }
+            ]
+          },
+          "words": "`http_proxy` and `HTTP_PROXY` are set to different values. Programs differ in which one they read, so they go through different proxies.",
+          "grade": {
+            "fact": "LikelyMistake",
+            "words": "Likely a mistake"
+          },
+          "at": [
+            {
+              "fact": {
+                "file": "/home/u/.bash_login",
+                "line": 5
+              },
+              "words": "~/.bash_login:5"
+            },
+            {
+              "fact": {
+                "file": "/home/u/.bash_login",
+                "line": 6
+              },
+              "words": "~/.bash_login:6"
+            }
+          ],
+          "since": null
+        },
+        {
+          "fact": {
+            "kind": {
+              "StartupFileNotRead": {
+                "file": "~/.profile",
+                "read_instead": "~/.bash_login",
+                "names": [
+                  "EDITOR"
+                ]
+              }
+            },
+            "at": [
+              {
+                "file": "/home/u/.profile",
+                "line": 2
+              }
+            ]
+          },
+          "words": "`~/.profile` sets `EDITOR`, but bash doesn't read it here: it reads only the first of its startup files that exists, and that's `~/.bash_login`. A line `. ~/.profile` in `~/.bash_login` reads it too.",
+          "grade": {
+            "fact": "WorthALook",
+            "words": "Worth a look"
+          },
+          "at": [
+            {
+              "fact": {
+                "file": "/home/u/.profile",
+                "line": 2
+              },
+              "words": "~/.profile:2"
+            }
+          ],
+          "since": null
+        }
+      ]
+    },
+    {
+      "reader": {
+        "fact": "Pam",
+        "words": "Login (PAM), every file it may read; which ones it does depends on the login"
+      },
+      "in_flat_view": false,
+      "files": [
+        {
+          "path": "/etc/environment",
+          "shown_path": "/etc/environment",
+          "owner": {
+            "fact": "System",
+            "words": "System"
+          },
+          "skipped": null,
+          "lines": [
+            {
+              "line": 1,
+              "name": "PATH",
+              "setting": {
+                "value": {
+                  "Set": {
+                    "value": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                    "shown": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                    "parts": [
+                      {
+                        "Known": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+                      }
+                    ]
+                  }
+                },
+                "sensitive": false,
+                "doubts": [],
+                "doubts_words": null
+              },
+              "only_if": null,
+              "matches": true
+            },
+            {
+              "line": 2,
+              "name": "LANG",
+              "setting": {
+                "value": {
+                  "Set": {
+                    "value": "en_AU.UTF-8",
+                    "shown": "en_AU.UTF-8",
+                    "parts": [
+                      {
+                        "Known": "en_AU.UTF-8"
+                      }
+                    ]
+                  }
+                },
+                "sensitive": false,
+                "doubts": [],
+                "doubts_words": null
+              },
+              "only_if": null,
+              "matches": true
+            }
+          ],
+          "notes": [],
+          "sourced": []
+        },
+        {
+          "path": "/etc/default/locale",
+          "shown_path": "/etc/default/locale",
+          "owner": {
+            "fact": "System",
+            "words": "System"
+          },
+          "skipped": null,
+          "lines": [
+            {
+              "line": 1,
+              "name": "LANG",
+              "setting": {
+                "value": {
+                  "Set": {
+                    "value": "en_AU.UTF-8",
+                    "shown": "en_AU.UTF-8",
+                    "parts": [
+                      {
+                        "Known": "en_AU.UTF-8"
+                      }
+                    ]
+                  }
+                },
+                "sensitive": false,
+                "doubts": [],
+                "doubts_words": null
+              },
+              "only_if": null,
+              "matches": true
+            }
+          ],
+          "notes": [],
+          "sourced": []
+        }
+      ],
+      "set_nothing": [],
+      "notes": [],
+      "problems": []
+    },
+    {
+      "reader": {
+        "fact": "EnvironmentD",
+        "words": "systemd user session (environment.d), in the order it reads them"
+      },
+      "in_flat_view": false,
+      "files": [
+        {
+          "path": "/etc/environment.d/90-a11y.conf",
+          "shown_path": "/etc/environment.d/90-a11y.conf",
+          "owner": {
+            "fact": "App",
+            "words": "App"
+          },
+          "skipped": null,
+          "lines": [
+            {
+              "line": 2,
+              "name": "QT_ACCESSIBILITY",
+              "setting": {
+                "value": {
+                  "Set": {
+                    "value": "1",
+                    "shown": "1",
+                    "parts": [
+                      {
+                        "Known": "1"
+                      }
+                    ]
+                  }
+                },
+                "sensitive": false,
+                "doubts": [],
+                "doubts_words": null
+              },
+              "only_if": null,
+              "matches": true
+            },
+            {
+              "line": 3,
+              "name": "GTK_MODULES",
+              "setting": {
+                "value": {
+                  "Set": {
+                    "value": "${GTK_MODULES:+$GTK_MODULES:}gail",
+                    "shown": "${GTK_MODULES:+$GTK_MODULES:}gail",
+                    "parts": [
+                      {
+                        "Unknown": {
+                          "fact": {
+                            "Unseen": "GTK_MODULES"
+                          },
+                          "words": "more, if GTK_MODULES is set"
+                        }
+                      },
+                      {
+                        "Known": "gail"
+                      }
+                    ]
+                  }
+                },
+                "sensitive": false,
+                "doubts": [
+                  {
+                    "fact": {
+                      "PartlyKnown": [
+                        {
+                          "Unseen": "GTK_MODULES"
+                        }
+                      ]
+                    },
+                    "words": "partly known: `$GTK_MODULES` isn't set by any file read here"
+                  }
+                ],
+                "doubts_words": "partly known: `$GTK_MODULES` isn't set by any file read here"
+              },
+              "only_if": null,
+              "matches": true
+            }
+          ],
+          "notes": [
+            {
+              "fact": {
+                "Line": {
+                  "line": 1,
+                  "note": {
+                    "Ignored": {
+                      "problem": "NoEquals",
+                      "consequence": "IgnoredBySystemd"
+                    }
+                  }
+                }
+              },
+              "words": "Line 1: no `=`, so systemd ignores this line."
+            }
+          ],
+          "sourced": []
+        }
+      ],
+      "set_nothing": [],
+      "notes": [],
+      "problems": []
+    }
+  ]
+}

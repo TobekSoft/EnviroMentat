@@ -1,0 +1,1441 @@
+{
+  "format": 1,
+  "view": "flat",
+  "context": {
+    "fact": {
+      "host": "Local",
+      "user": "Current",
+      "source": "Terminal"
+    },
+    "words": "Your settings, and where each comes from"
+  },
+  "captured_at": 0,
+  "system": {
+    "distro": "Example Linux 1.0",
+    "init": "systemd",
+    "shell": "/bin/bash",
+    "session_type": "x11",
+    "display_manager": null,
+    "rules": {
+      "platform": "Ubuntu",
+      "release": "24.04",
+      "checked": "RealMachine"
+    }
+  },
+  "status": {
+    "distro": "Example Linux 1.0",
+    "init": "systemd",
+    "shell": "/bin/bash",
+    "session_type": "x11",
+    "host": "this computer",
+    "user": "you",
+    "rules": "Ubuntu's rules, checked on a real machine",
+    "not_checked": null,
+    "likely_mistakes": 2,
+    "worth_a_look": 1,
+    "files_not_checked": 0,
+    "problems": "2 likely mistakes · 1 worth a look"
+  },
+  "not_shown": [
+    {
+      "fact": "InheritedFromDesktopAndLogin",
+      "words": "Read as a login shell reads the files. A terminal window gets most of this from your desktop login, then reads ~/.bashrc again, so a name set in both places can end differently there. What the desktop adds isn't shown yet."
+    }
+  ],
+  "filter": null,
+  "rows": [
+    {
+      "name": "CACHE",
+      "setting": {
+        "value": {
+          "Set": {
+            "value": "${XDG_CACHE_HOME:-$HOME/.cache}/tool",
+            "shown": "${XDG_CACHE_HOME:-$HOME/.cache}/tool",
+            "parts": [
+              {
+                "Unknown": {
+                  "fact": {
+                    "Unseen": "XDG_CACHE_HOME"
+                  },
+                  "words": "XDG_CACHE_HOME, or /home/u/.cache if it isn't set"
+                }
+              },
+              {
+                "Known": "/tool"
+              }
+            ]
+          }
+        },
+        "sensitive": false,
+        "doubts": [
+          {
+            "fact": {
+              "MayNotRun": "AndOr"
+            },
+            "words": "may not run: after `&&` or `||`"
+          },
+          {
+            "fact": {
+              "PartlyKnown": [
+                {
+                  "Unseen": "XDG_CACHE_HOME"
+                }
+              ]
+            },
+            "words": "partly known: `$XDG_CACHE_HOME` isn't set by any file read here"
+          }
+        ],
+        "doubts_words": "may not run: after `&&` or `||`; partly known: `$XDG_CACHE_HOME` isn't set by any file read here"
+      },
+      "only_if": "only if line 4 runs",
+      "set_by": {
+        "fact": {
+          "Line": {
+            "file": "/etc/profile.d/tool.sh",
+            "line": 4
+          }
+        },
+        "words": "/etc/profile.d/tool.sh:4"
+      },
+      "times_set": 1,
+      "more_lines": null,
+      "problems": [],
+      "stack": [
+        {
+          "at": {
+            "fact": {
+              "Line": {
+                "file": "/etc/profile.d/tool.sh",
+                "line": 4
+              }
+            },
+            "words": "/etc/profile.d/tool.sh:4"
+          },
+          "via": [],
+          "setting": {
+            "value": {
+              "Set": {
+                "value": "${XDG_CACHE_HOME:-$HOME/.cache}/tool",
+                "shown": "${XDG_CACHE_HOME:-$HOME/.cache}/tool",
+                "parts": [
+                  {
+                    "Unknown": {
+                      "fact": {
+                        "Unseen": "XDG_CACHE_HOME"
+                      },
+                      "words": "XDG_CACHE_HOME, or /home/u/.cache if it isn't set"
+                    }
+                  },
+                  {
+                    "Known": "/tool"
+                  }
+                ]
+              }
+            },
+            "sensitive": false,
+            "doubts": [
+              {
+                "fact": {
+                  "MayNotRun": "AndOr"
+                },
+                "words": "may not run: after `&&` or `||`"
+              },
+              {
+                "fact": {
+                  "PartlyKnown": [
+                    {
+                      "Unseen": "XDG_CACHE_HOME"
+                    }
+                  ]
+                },
+                "words": "partly known: `$XDG_CACHE_HOME` isn't set by any file read here"
+              }
+            ],
+            "doubts_words": "may not run: after `&&` or `||`; partly known: `$XDG_CACHE_HOME` isn't set by any file read here"
+          },
+          "does": {
+            "fact": "Sets",
+            "words": "sets it to `‹XDG_CACHE_HOME, or /home/u/.cache if it isn't set›/tool`"
+          },
+          "role": {
+            "fact": "Decides",
+            "words": "decides the value"
+          },
+          "provenance": {
+            "fact": "Parsed",
+            "words": "read from the file, without running it"
+          }
+        }
+      ],
+      "entries": null,
+      "matches": true,
+      "change": null
+    },
+    {
+      "name": "EDITOR",
+      "setting": {
+        "value": {
+          "Set": {
+            "value": "nano",
+            "shown": "nano",
+            "parts": [
+              {
+                "Known": "nano"
+              }
+            ]
+          }
+        },
+        "sensitive": false,
+        "doubts": [],
+        "doubts_words": null
+      },
+      "only_if": null,
+      "set_by": {
+        "fact": {
+          "Line": {
+            "file": "/home/u/.bash_login",
+            "line": 9
+          }
+        },
+        "words": "~/.bash_login:9"
+      },
+      "times_set": 2,
+      "more_lines": "and 1 more line",
+      "problems": [
+        2
+      ],
+      "stack": [
+        {
+          "at": {
+            "fact": {
+              "Line": {
+                "file": "/home/u/.bash_login",
+                "line": 2
+              }
+            },
+            "words": "~/.bash_login:2"
+          },
+          "via": [],
+          "setting": {
+            "value": {
+              "Set": {
+                "value": "vim",
+                "shown": "vim",
+                "parts": [
+                  {
+                    "Known": "vim"
+                  }
+                ]
+              }
+            },
+            "sensitive": false,
+            "doubts": [],
+            "doubts_words": null
+          },
+          "does": {
+            "fact": "Sets",
+            "words": "sets it to `vim`"
+          },
+          "role": {
+            "fact": "Overridden",
+            "words": "replaced by ~/.bash_login:9"
+          },
+          "provenance": {
+            "fact": "Parsed",
+            "words": "read from the file, without running it"
+          }
+        },
+        {
+          "at": {
+            "fact": {
+              "Line": {
+                "file": "/home/u/.bash_login",
+                "line": 9
+              }
+            },
+            "words": "~/.bash_login:9"
+          },
+          "via": [],
+          "setting": {
+            "value": {
+              "Set": {
+                "value": "nano",
+                "shown": "nano",
+                "parts": [
+                  {
+                    "Known": "nano"
+                  }
+                ]
+              }
+            },
+            "sensitive": false,
+            "doubts": [],
+            "doubts_words": null
+          },
+          "does": {
+            "fact": "Sets",
+            "words": "sets it to `nano`"
+          },
+          "role": {
+            "fact": "Decides",
+            "words": "decides the value"
+          },
+          "provenance": {
+            "fact": "Parsed",
+            "words": "read from the file, without running it"
+          }
+        },
+        {
+          "at": {
+            "fact": {
+              "Line": {
+                "file": "/home/u/.profile",
+                "line": 2
+              }
+            },
+            "words": "~/.profile:2"
+          },
+          "via": [],
+          "setting": {
+            "value": {
+              "Set": {
+                "value": "emacs",
+                "shown": "emacs",
+                "parts": [
+                  {
+                    "Known": "emacs"
+                  }
+                ]
+              }
+            },
+            "sensitive": false,
+            "doubts": [],
+            "doubts_words": null
+          },
+          "does": {
+            "fact": "Sets",
+            "words": "sets it to `emacs`"
+          },
+          "role": {
+            "fact": {
+              "NotRead": {
+                "NotFirstExisting": {
+                  "read_instead": "~/.bash_login",
+                  "among": [
+                    "~/.bash_profile",
+                    "~/.bash_login",
+                    "~/.profile"
+                  ]
+                }
+              }
+            },
+            "words": "not read here: ~/.bash_login exists, and bash reads only the first of ~/.bash_profile, ~/.bash_login and ~/.profile"
+          },
+          "provenance": {
+            "fact": "Parsed",
+            "words": "read from the file, without running it"
+          }
+        }
+      ],
+      "entries": null,
+      "matches": true,
+      "change": null
+    },
+    {
+      "name": "GH_TOKEN",
+      "setting": {
+        "value": "Masked",
+        "sensitive": true,
+        "doubts": [],
+        "doubts_words": null
+      },
+      "only_if": null,
+      "set_by": {
+        "fact": {
+          "Line": {
+            "file": "/home/u/.bash_login",
+            "line": 4
+          }
+        },
+        "words": "~/.bash_login:4"
+      },
+      "times_set": 1,
+      "more_lines": null,
+      "problems": [],
+      "stack": [
+        {
+          "at": {
+            "fact": {
+              "Line": {
+                "file": "/home/u/.bash_login",
+                "line": 4
+              }
+            },
+            "words": "~/.bash_login:4"
+          },
+          "via": [],
+          "setting": {
+            "value": "Masked",
+            "sensitive": true,
+            "doubts": [],
+            "doubts_words": null
+          },
+          "does": {
+            "fact": "Sets",
+            "words": "sets it to a hidden value"
+          },
+          "role": {
+            "fact": "Decides",
+            "words": "decides the value"
+          },
+          "provenance": {
+            "fact": "Parsed",
+            "words": "read from the file, without running it"
+          }
+        }
+      ],
+      "entries": null,
+      "matches": true,
+      "change": null
+    },
+    {
+      "name": "HOME",
+      "setting": {
+        "value": {
+          "Set": {
+            "value": "/home/u",
+            "shown": "/home/u",
+            "parts": [
+              {
+                "Known": "/home/u"
+              }
+            ]
+          }
+        },
+        "sensitive": false,
+        "doubts": [],
+        "doubts_words": null
+      },
+      "only_if": null,
+      "set_by": {
+        "fact": "Login",
+        "words": "the login"
+      },
+      "times_set": 0,
+      "more_lines": null,
+      "problems": [],
+      "stack": [
+        {
+          "at": {
+            "fact": "Login",
+            "words": "the login"
+          },
+          "via": [],
+          "setting": {
+            "value": {
+              "Set": {
+                "value": "/home/u",
+                "shown": "/home/u",
+                "parts": [
+                  {
+                    "Known": "/home/u"
+                  }
+                ]
+              }
+            },
+            "sensitive": false,
+            "doubts": [],
+            "doubts_words": null
+          },
+          "does": {
+            "fact": "Sets",
+            "words": "sets it to `/home/u`"
+          },
+          "role": {
+            "fact": "Decides",
+            "words": "decides the value"
+          },
+          "provenance": {
+            "fact": "Parsed",
+            "words": "read from the file, without running it"
+          }
+        }
+      ],
+      "entries": null,
+      "matches": true,
+      "change": null
+    },
+    {
+      "name": "HTTP_PROXY",
+      "setting": {
+        "value": {
+          "Set": {
+            "value": "http://proxy-b.example:3128",
+            "shown": "http://proxy-b.example:3128",
+            "parts": [
+              {
+                "Known": "http://proxy-b.example:3128"
+              }
+            ]
+          }
+        },
+        "sensitive": false,
+        "doubts": [],
+        "doubts_words": null
+      },
+      "only_if": null,
+      "set_by": {
+        "fact": {
+          "Line": {
+            "file": "/home/u/.bash_login",
+            "line": 6
+          }
+        },
+        "words": "~/.bash_login:6"
+      },
+      "times_set": 1,
+      "more_lines": null,
+      "problems": [
+        1
+      ],
+      "stack": [
+        {
+          "at": {
+            "fact": {
+              "Line": {
+                "file": "/home/u/.bash_login",
+                "line": 6
+              }
+            },
+            "words": "~/.bash_login:6"
+          },
+          "via": [],
+          "setting": {
+            "value": {
+              "Set": {
+                "value": "http://proxy-b.example:3128",
+                "shown": "http://proxy-b.example:3128",
+                "parts": [
+                  {
+                    "Known": "http://proxy-b.example:3128"
+                  }
+                ]
+              }
+            },
+            "sensitive": false,
+            "doubts": [],
+            "doubts_words": null
+          },
+          "does": {
+            "fact": "Sets",
+            "words": "sets it to `http://proxy-b.example:3128`"
+          },
+          "role": {
+            "fact": "Decides",
+            "words": "decides the value"
+          },
+          "provenance": {
+            "fact": "Parsed",
+            "words": "read from the file, without running it"
+          }
+        }
+      ],
+      "entries": null,
+      "matches": true,
+      "change": null
+    },
+    {
+      "name": "http_proxy",
+      "setting": {
+        "value": {
+          "Set": {
+            "value": "http://proxy-a.example:3128",
+            "shown": "http://proxy-a.example:3128",
+            "parts": [
+              {
+                "Known": "http://proxy-a.example:3128"
+              }
+            ]
+          }
+        },
+        "sensitive": false,
+        "doubts": [],
+        "doubts_words": null
+      },
+      "only_if": null,
+      "set_by": {
+        "fact": {
+          "Line": {
+            "file": "/home/u/.bash_login",
+            "line": 5
+          }
+        },
+        "words": "~/.bash_login:5"
+      },
+      "times_set": 1,
+      "more_lines": null,
+      "problems": [
+        1
+      ],
+      "stack": [
+        {
+          "at": {
+            "fact": {
+              "Line": {
+                "file": "/home/u/.bash_login",
+                "line": 5
+              }
+            },
+            "words": "~/.bash_login:5"
+          },
+          "via": [],
+          "setting": {
+            "value": {
+              "Set": {
+                "value": "http://proxy-a.example:3128",
+                "shown": "http://proxy-a.example:3128",
+                "parts": [
+                  {
+                    "Known": "http://proxy-a.example:3128"
+                  }
+                ]
+              }
+            },
+            "sensitive": false,
+            "doubts": [],
+            "doubts_words": null
+          },
+          "does": {
+            "fact": "Sets",
+            "words": "sets it to `http://proxy-a.example:3128`"
+          },
+          "role": {
+            "fact": "Decides",
+            "words": "decides the value"
+          },
+          "provenance": {
+            "fact": "Parsed",
+            "words": "read from the file, without running it"
+          }
+        }
+      ],
+      "entries": null,
+      "matches": true,
+      "change": null
+    },
+    {
+      "name": "LESS",
+      "setting": {
+        "value": {
+          "Set": {
+            "value": "-R",
+            "shown": "-R",
+            "parts": [
+              {
+                "Known": "-R"
+              }
+            ]
+          }
+        },
+        "sensitive": false,
+        "doubts": [],
+        "doubts_words": null
+      },
+      "only_if": null,
+      "set_by": {
+        "fact": {
+          "Line": {
+            "file": "/home/u/.bashrc",
+            "line": 3
+          }
+        },
+        "words": "~/.bashrc:3"
+      },
+      "times_set": 1,
+      "more_lines": null,
+      "problems": [],
+      "stack": [
+        {
+          "at": {
+            "fact": {
+              "Line": {
+                "file": "/home/u/.bashrc",
+                "line": 3
+              }
+            },
+            "words": "~/.bashrc:3"
+          },
+          "via": [
+            {
+              "fact": {
+                "file": "/home/u/.bash_login",
+                "line": 8
+              },
+              "words": "~/.bash_login:8"
+            }
+          ],
+          "setting": {
+            "value": {
+              "Set": {
+                "value": "-R",
+                "shown": "-R",
+                "parts": [
+                  {
+                    "Known": "-R"
+                  }
+                ]
+              }
+            },
+            "sensitive": false,
+            "doubts": [],
+            "doubts_words": null
+          },
+          "does": {
+            "fact": "Sets",
+            "words": "sets it to `-R`"
+          },
+          "role": {
+            "fact": "Decides",
+            "words": "decides the value"
+          },
+          "provenance": {
+            "fact": "Parsed",
+            "words": "read from the file, without running it"
+          }
+        }
+      ],
+      "entries": null,
+      "matches": true,
+      "change": null
+    },
+    {
+      "name": "LOGNAME",
+      "setting": {
+        "value": {
+          "Set": {
+            "value": "u",
+            "shown": "u",
+            "parts": [
+              {
+                "Known": "u"
+              }
+            ]
+          }
+        },
+        "sensitive": false,
+        "doubts": [],
+        "doubts_words": null
+      },
+      "only_if": null,
+      "set_by": {
+        "fact": "Login",
+        "words": "the login"
+      },
+      "times_set": 0,
+      "more_lines": null,
+      "problems": [],
+      "stack": [
+        {
+          "at": {
+            "fact": "Login",
+            "words": "the login"
+          },
+          "via": [],
+          "setting": {
+            "value": {
+              "Set": {
+                "value": "u",
+                "shown": "u",
+                "parts": [
+                  {
+                    "Known": "u"
+                  }
+                ]
+              }
+            },
+            "sensitive": false,
+            "doubts": [],
+            "doubts_words": null
+          },
+          "does": {
+            "fact": "Sets",
+            "words": "sets it to `u`"
+          },
+          "role": {
+            "fact": "Decides",
+            "words": "decides the value"
+          },
+          "provenance": {
+            "fact": "Parsed",
+            "words": "read from the file, without running it"
+          }
+        }
+      ],
+      "entries": null,
+      "matches": true,
+      "change": null
+    },
+    {
+      "name": "NOW",
+      "setting": {
+        "value": {
+          "Set": {
+            "value": "$(date +%s)",
+            "shown": "$(date +%s)",
+            "parts": [
+              {
+                "Unknown": {
+                  "fact": {
+                    "Runtime": "$(date +%s)"
+                  },
+                  "words": "worked out when it runs"
+                }
+              }
+            ]
+          }
+        },
+        "sensitive": false,
+        "doubts": [
+          {
+            "fact": {
+              "PartlyKnown": [
+                {
+                  "Runtime": "$(date +%s)"
+                }
+              ]
+            },
+            "words": "partly known: `$(date +%s)` is known only when it runs"
+          }
+        ],
+        "doubts_words": "partly known: `$(date +%s)` is known only when it runs"
+      },
+      "only_if": null,
+      "set_by": {
+        "fact": {
+          "Line": {
+            "file": "/home/u/.bash_login",
+            "line": 7
+          }
+        },
+        "words": "~/.bash_login:7"
+      },
+      "times_set": 1,
+      "more_lines": null,
+      "problems": [],
+      "stack": [
+        {
+          "at": {
+            "fact": {
+              "Line": {
+                "file": "/home/u/.bash_login",
+                "line": 7
+              }
+            },
+            "words": "~/.bash_login:7"
+          },
+          "via": [],
+          "setting": {
+            "value": {
+              "Set": {
+                "value": "$(date +%s)",
+                "shown": "$(date +%s)",
+                "parts": [
+                  {
+                    "Unknown": {
+                      "fact": {
+                        "Runtime": "$(date +%s)"
+                      },
+                      "words": "worked out when it runs"
+                    }
+                  }
+                ]
+              }
+            },
+            "sensitive": false,
+            "doubts": [
+              {
+                "fact": {
+                  "PartlyKnown": [
+                    {
+                      "Runtime": "$(date +%s)"
+                    }
+                  ]
+                },
+                "words": "partly known: `$(date +%s)` is known only when it runs"
+              }
+            ],
+            "doubts_words": "partly known: `$(date +%s)` is known only when it runs"
+          },
+          "does": {
+            "fact": "Sets",
+            "words": "sets it to `‹worked out when it runs›`"
+          },
+          "role": {
+            "fact": "Decides",
+            "words": "decides the value"
+          },
+          "provenance": {
+            "fact": "Parsed",
+            "words": "read from the file, without running it"
+          }
+        }
+      ],
+      "entries": null,
+      "matches": true,
+      "change": null
+    },
+    {
+      "name": "PATH",
+      "setting": {
+        "value": {
+          "Set": {
+            "value": "/usr/local/bin:/usr/bin:/bin",
+            "shown": "/usr/local/bin:/usr/bin:/bin",
+            "parts": [
+              {
+                "Known": "/usr/local/bin:/usr/bin:/bin"
+              }
+            ]
+          }
+        },
+        "sensitive": false,
+        "doubts": [],
+        "doubts_words": null
+      },
+      "only_if": null,
+      "set_by": {
+        "fact": {
+          "Line": {
+            "file": "/etc/profile",
+            "line": 1
+          }
+        },
+        "words": "/etc/profile:1"
+      },
+      "times_set": 2,
+      "more_lines": "and 1 more line",
+      "problems": [],
+      "stack": [
+        {
+          "at": {
+            "fact": {
+              "Line": {
+                "file": "/etc/environment",
+                "line": 1
+              }
+            },
+            "words": "/etc/environment:1"
+          },
+          "via": [],
+          "setting": {
+            "value": {
+              "Set": {
+                "value": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "shown": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "parts": [
+                  {
+                    "Known": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+                  }
+                ]
+              }
+            },
+            "sensitive": false,
+            "doubts": [],
+            "doubts_words": null
+          },
+          "does": {
+            "fact": "Sets",
+            "words": "sets it to `/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`"
+          },
+          "role": {
+            "fact": "Overridden",
+            "words": "replaced by /etc/profile:1"
+          },
+          "provenance": {
+            "fact": "Parsed",
+            "words": "read from the file, without running it"
+          }
+        },
+        {
+          "at": {
+            "fact": {
+              "Line": {
+                "file": "/etc/profile",
+                "line": 1
+              }
+            },
+            "words": "/etc/profile:1"
+          },
+          "via": [],
+          "setting": {
+            "value": {
+              "Set": {
+                "value": "/usr/local/bin:/usr/bin:/bin",
+                "shown": "/usr/local/bin:/usr/bin:/bin",
+                "parts": [
+                  {
+                    "Known": "/usr/local/bin:/usr/bin:/bin"
+                  }
+                ]
+              }
+            },
+            "sensitive": false,
+            "doubts": [],
+            "doubts_words": null
+          },
+          "does": {
+            "fact": "Sets",
+            "words": "sets it to `/usr/local/bin:/usr/bin:/bin`"
+          },
+          "role": {
+            "fact": "Decides",
+            "words": "decides the value"
+          },
+          "provenance": {
+            "fact": "Parsed",
+            "words": "read from the file, without running it"
+          }
+        },
+        {
+          "at": {
+            "fact": {
+              "Line": {
+                "file": "/etc/profile.d/tool.sh",
+                "line": 2
+              }
+            },
+            "words": "/etc/profile.d/tool.sh:2"
+          },
+          "via": [],
+          "setting": {
+            "value": {
+              "Set": {
+                "value": "/home/u/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+                "shown": "/home/u/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+                "parts": [
+                  {
+                    "Known": "/home/u/.cargo/bin:/usr/local/bin:/usr/bin:/bin"
+                  }
+                ]
+              }
+            },
+            "sensitive": false,
+            "doubts": [],
+            "doubts_words": null
+          },
+          "does": {
+            "fact": "Adds",
+            "words": "adds `~/.cargo/bin` in front"
+          },
+          "role": {
+            "fact": {
+              "NotRead": {
+                "NoFolder": {
+                  "path": "/home/u/.cargo/bin",
+                  "at": {
+                    "file": "/etc/profile.d/tool.sh",
+                    "line": 1
+                  }
+                }
+              }
+            },
+            "words": "not run: the `if` at /etc/profile.d/tool.sh:1 checks for the folder ~/.cargo/bin, and there isn't one"
+          },
+          "provenance": {
+            "fact": "Parsed",
+            "words": "read from the file, without running it"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "text": "/usr/local/bin",
+          "shown": "/usr/local/bin",
+          "layer": 0,
+          "added_by": {
+            "fact": {
+              "file": "/etc/environment",
+              "line": 1
+            },
+            "words": "/etc/environment:1"
+          },
+          "added_here": false,
+          "on_disk": {
+            "fact": "Missing",
+            "words": "no such folder"
+          },
+          "unknown": null,
+          "duplicate": null
+        },
+        {
+          "text": "/usr/bin",
+          "shown": "/usr/bin",
+          "layer": 0,
+          "added_by": {
+            "fact": {
+              "file": "/etc/environment",
+              "line": 1
+            },
+            "words": "/etc/environment:1"
+          },
+          "added_here": false,
+          "on_disk": {
+            "fact": "Folder",
+            "words": "a folder"
+          },
+          "unknown": null,
+          "duplicate": null
+        },
+        {
+          "text": "/bin",
+          "shown": "/bin",
+          "layer": 0,
+          "added_by": {
+            "fact": {
+              "file": "/etc/environment",
+              "line": 1
+            },
+            "words": "/etc/environment:1"
+          },
+          "added_here": false,
+          "on_disk": {
+            "fact": "Missing",
+            "words": "no such folder"
+          },
+          "unknown": null,
+          "duplicate": null
+        }
+      ],
+      "matches": true,
+      "change": null
+    },
+    {
+      "name": "Path",
+      "setting": {
+        "value": {
+          "Set": {
+            "value": "/opt/bin",
+            "shown": "/opt/bin",
+            "parts": [
+              {
+                "Known": "/opt/bin"
+              }
+            ]
+          }
+        },
+        "sensitive": false,
+        "doubts": [],
+        "doubts_words": null
+      },
+      "only_if": null,
+      "set_by": {
+        "fact": {
+          "Line": {
+            "file": "/home/u/.bash_login",
+            "line": 3
+          }
+        },
+        "words": "~/.bash_login:3"
+      },
+      "times_set": 1,
+      "more_lines": null,
+      "problems": [
+        0
+      ],
+      "stack": [
+        {
+          "at": {
+            "fact": {
+              "Line": {
+                "file": "/home/u/.bash_login",
+                "line": 3
+              }
+            },
+            "words": "~/.bash_login:3"
+          },
+          "via": [],
+          "setting": {
+            "value": {
+              "Set": {
+                "value": "/opt/bin",
+                "shown": "/opt/bin",
+                "parts": [
+                  {
+                    "Known": "/opt/bin"
+                  }
+                ]
+              }
+            },
+            "sensitive": false,
+            "doubts": [],
+            "doubts_words": null
+          },
+          "does": {
+            "fact": "Sets",
+            "words": "sets it to `/opt/bin`"
+          },
+          "role": {
+            "fact": "Decides",
+            "words": "decides the value"
+          },
+          "provenance": {
+            "fact": "Parsed",
+            "words": "read from the file, without running it"
+          }
+        }
+      ],
+      "entries": null,
+      "matches": true,
+      "change": null
+    },
+    {
+      "name": "SHELL",
+      "setting": {
+        "value": {
+          "Set": {
+            "value": "/bin/bash",
+            "shown": "/bin/bash",
+            "parts": [
+              {
+                "Known": "/bin/bash"
+              }
+            ]
+          }
+        },
+        "sensitive": false,
+        "doubts": [],
+        "doubts_words": null
+      },
+      "only_if": null,
+      "set_by": {
+        "fact": "Login",
+        "words": "the login"
+      },
+      "times_set": 0,
+      "more_lines": null,
+      "problems": [],
+      "stack": [
+        {
+          "at": {
+            "fact": "Login",
+            "words": "the login"
+          },
+          "via": [],
+          "setting": {
+            "value": {
+              "Set": {
+                "value": "/bin/bash",
+                "shown": "/bin/bash",
+                "parts": [
+                  {
+                    "Known": "/bin/bash"
+                  }
+                ]
+              }
+            },
+            "sensitive": false,
+            "doubts": [],
+            "doubts_words": null
+          },
+          "does": {
+            "fact": "Sets",
+            "words": "sets it to `/bin/bash`"
+          },
+          "role": {
+            "fact": "Decides",
+            "words": "decides the value"
+          },
+          "provenance": {
+            "fact": "Parsed",
+            "words": "read from the file, without running it"
+          }
+        }
+      ],
+      "entries": null,
+      "matches": true,
+      "change": null
+    },
+    {
+      "name": "USER",
+      "setting": {
+        "value": {
+          "Set": {
+            "value": "u",
+            "shown": "u",
+            "parts": [
+              {
+                "Known": "u"
+              }
+            ]
+          }
+        },
+        "sensitive": false,
+        "doubts": [],
+        "doubts_words": null
+      },
+      "only_if": null,
+      "set_by": {
+        "fact": "Login",
+        "words": "the login"
+      },
+      "times_set": 0,
+      "more_lines": null,
+      "problems": [],
+      "stack": [
+        {
+          "at": {
+            "fact": "Login",
+            "words": "the login"
+          },
+          "via": [],
+          "setting": {
+            "value": {
+              "Set": {
+                "value": "u",
+                "shown": "u",
+                "parts": [
+                  {
+                    "Known": "u"
+                  }
+                ]
+              }
+            },
+            "sensitive": false,
+            "doubts": [],
+            "doubts_words": null
+          },
+          "does": {
+            "fact": "Sets",
+            "words": "sets it to `u`"
+          },
+          "role": {
+            "fact": "Decides",
+            "words": "decides the value"
+          },
+          "provenance": {
+            "fact": "Parsed",
+            "words": "read from the file, without running it"
+          }
+        }
+      ],
+      "entries": null,
+      "matches": true,
+      "change": null
+    }
+  ],
+  "gone": [],
+  "notes": [],
+  "problems": [
+    {
+      "fact": {
+        "kind": {
+          "TwinOfSystemName": {
+            "name": "Path",
+            "meant": "PATH",
+            "how": "Case"
+          }
+        },
+        "at": [
+          {
+            "file": "/home/u/.bash_login",
+            "line": 3
+          }
+        ]
+      },
+      "words": "`Path` differs from `PATH` only in upper and lower case, so it's a different setting: programs that read `PATH` don't see it.",
+      "grade": {
+        "fact": "LikelyMistake",
+        "words": "Likely a mistake"
+      },
+      "at": [
+        {
+          "fact": {
+            "file": "/home/u/.bash_login",
+            "line": 3
+          },
+          "words": "~/.bash_login:3"
+        }
+      ],
+      "since": null
+    },
+    {
+      "fact": {
+        "kind": {
+          "ProxyPairDisagrees": {
+            "lower": "http_proxy",
+            "upper": "HTTP_PROXY"
+          }
+        },
+        "at": [
+          {
+            "file": "/home/u/.bash_login",
+            "line": 5
+          },
+          {
+            "file": "/home/u/.bash_login",
+            "line": 6
+          }
+        ]
+      },
+      "words": "`http_proxy` and `HTTP_PROXY` are set to different values. Programs differ in which one they read, so they go through different proxies.",
+      "grade": {
+        "fact": "LikelyMistake",
+        "words": "Likely a mistake"
+      },
+      "at": [
+        {
+          "fact": {
+            "file": "/home/u/.bash_login",
+            "line": 5
+          },
+          "words": "~/.bash_login:5"
+        },
+        {
+          "fact": {
+            "file": "/home/u/.bash_login",
+            "line": 6
+          },
+          "words": "~/.bash_login:6"
+        }
+      ],
+      "since": null
+    },
+    {
+      "fact": {
+        "kind": {
+          "StartupFileNotRead": {
+            "file": "~/.profile",
+            "read_instead": "~/.bash_login",
+            "names": [
+              "EDITOR"
+            ]
+          }
+        },
+        "at": [
+          {
+            "file": "/home/u/.profile",
+            "line": 2
+          }
+        ]
+      },
+      "words": "`~/.profile` sets `EDITOR`, but bash doesn't read it here: it reads only the first of its startup files that exists, and that's `~/.bash_login`. A line `. ~/.profile` in `~/.bash_login` reads it too.",
+      "grade": {
+        "fact": "WorthALook",
+        "words": "Worth a look"
+      },
+      "at": [
+        {
+          "fact": {
+            "file": "/home/u/.profile",
+            "line": 2
+          },
+          "words": "~/.profile:2"
+        }
+      ],
+      "since": null
+    }
+  ],
+  "files_not_checked": [],
+  "fixed": [],
+  "who_sees_changes": null
+}

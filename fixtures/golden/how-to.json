@@ -1,0 +1,92 @@
+{
+  "format": 1,
+  "view": "how-to",
+  "asked": "Set",
+  "name": "GH_TOKEN",
+  "refused": null,
+  "check_first": [
+    {
+      "fact": {
+        "Check": {
+          "KeptAsText": {
+            "written": "$HOME",
+            "instead": "/home/u"
+          }
+        }
+      },
+      "words": "This keeps `$HOME` as text, not as your home folder. For your home folder, write `/home/u`."
+    },
+    {
+      "fact": {
+        "Check": "MayBeSecret"
+      },
+      "words": "This looks like a secret. Every program you run can read the file this goes in."
+    },
+    {
+      "fact": {
+        "LoginShellReads": "/home/u/.bash_login"
+      },
+      "words": "Terminals that start a login shell, SSH ones among them, won't see this: there bash reads `~/.bash_login` and not `~/.profile`. A line `. ~/.profile` in `~/.bash_login` makes it read both."
+    }
+  ],
+  "heading": {
+    "fact": {
+      "AtEnd": {
+        "file": "/home/u/.profile",
+        "above": null,
+        "also_set": []
+      }
+    },
+    "words": "To set `GH_TOKEN` each time you log in:"
+  },
+  "steps": [
+    {
+      "do": {
+        "fact": {
+          "OpenFile": "/home/u/.profile"
+        },
+        "words": "Open this file in a text editor: `/home/u/.profile`"
+      },
+      "note": null,
+      "copy": null
+    },
+    {
+      "do": {
+        "fact": "AddLine",
+        "words": "Add this line at the very end, change nothing else, and save:"
+      },
+      "note": null,
+      "copy": {
+        "text": "export GH_TOKEN=••••••••",
+        "masked": true
+      }
+    },
+    {
+      "do": {
+        "fact": "LogOutAndIn",
+        "words": "Log out and back in."
+      },
+      "note": null,
+      "copy": null
+    },
+    {
+      "do": {
+        "fact": "Check",
+        "words": "To check that it worked, run this in a terminal:"
+      },
+      "note": null,
+      "copy": {
+        "text": "enviromentat show --terminal --filter GH_TOKEN",
+        "masked": false
+      }
+    }
+  ],
+  "then": [
+    {
+      "fact": "ForTheAccount",
+      "words": "This sets it for all your programs."
+    }
+  ],
+  "worth_knowing": [],
+  "worth_knowing_words": null
+}

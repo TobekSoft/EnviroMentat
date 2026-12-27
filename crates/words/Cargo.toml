@@ -1,0 +1,14 @@
+[package]
+name = "enviromentat-words"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+enviromentat-core = { path = "../core" }
+# 0.17 means 0.17.x only: pre-1.0, a minor release may break things (spec §15).
+fluent = "0.17"
+
+[lints]
+workspace = true

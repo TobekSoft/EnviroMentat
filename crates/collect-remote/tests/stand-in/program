@@ -1,0 +1,4 @@
+#!/bin/sh
+# Stands in for the CLI that is copied to the server.
+[ "$1" != --version ] || { echo stand-in; exit 0; }
+echo "asked: $*"

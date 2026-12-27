@@ -1,0 +1,9 @@
+# Made-up settings for the golden files: none of this is a real machine.
+export EDITOR=vim
+export Path=/opt/bin
+export GH_TOKEN=fixture-secret
+export http_proxy=http://proxy-a.example:3128
+export HTTP_PROXY=http://proxy-b.example:3128
+export NOW=$(date +%s)
+. "$HOME/.bashrc"
+export EDITOR=nano

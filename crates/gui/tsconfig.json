@@ -1,0 +1,21 @@
+// The page's TypeScript (spec §4). build.rs runs `tsc -p tsconfig.json`, which writes
+// plain ES modules for the page; never edit them, edit ts/ instead.
+{
+  "compilerOptions": {
+    // WebKitGTK runs ES2022 and later; nothing is bundled or rewritten for older browsers.
+    "target": "es2022",
+    "module": "esnext",
+    // Imports name the compiled file (`./present.js`), which is what the page loads.
+    "moduleResolution": "bundler",
+    "lib": ["es2022", "dom", "dom.iterable"],
+    "types": [],
+    "strict": true,
+    // `list[i]` and `record[key]` may be undefined, so the code has to say what then.
+    "noUncheckedIndexedAccess": true,
+    "noEmitOnError": true,
+    "rootDir": "ts",
+    "outDir": "ui/js"
+  },
+  "include": ["ts/**/*.ts"],
+  "exclude": ["ts/**/*.test.ts"]
+}

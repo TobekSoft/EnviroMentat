@@ -1,0 +1,26 @@
+[package]
+name = "enviromentat-gui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+dirs = "7.0.0"
+enviromentat-collect-local = { path = "../collect-local" }
+enviromentat-collect-remote = { path = "../collect-remote" }
+enviromentat-core = { path = "../core" }
+enviromentat-path-folders = { path = "../path-folders" }
+enviromentat-view = { path = "../view" }
+enviromentat-words = { path = "../words" }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+# Spec §4, §15: pinned, upgraded by the upgrade rule. `custom-protocol`: the page is always
+# served through tauri://localhost, never by tauri-cli's dev server on a port.
+tauri = { version = "=2.13.0", features = ["custom-protocol"] }
+
+[build-dependencies]
+tauri-build = "=2.8.0"
+
+[lints]
+workspace = true

@@ -1,0 +1,190 @@
+/* Colours come from the theme: CSS system colours, light or dark as the desktop
+   says, and see-through tints where no system colour fits. Spec §4. */
+:root {
+  color-scheme: light dark;
+  font: menu;                 /* the desktop's own UI font */
+  --line: color-mix(in srgb, CanvasText 15%, transparent);
+  --tint: color-mix(in srgb, CanvasText 6%, transparent);
+  --mark: color-mix(in srgb, Highlight 22%, transparent);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; height: 100vh; display: flex; flex-direction: column;
+  background: Canvas; color: CanvasText;
+}
+header { padding: 10px 14px 4px; border-bottom: 1px solid var(--line); }
+/* Wraps when a server's name makes the heading long, so nothing leaves the window. */
+.topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+/* Keeps its line, so the ⓘ stays beside it: the search box narrows first. */
+h1 { font-size: 1.15em; font-weight: 600; margin: 0; flex: none; }
+/* The ⓘ sits beside the heading; what follows it goes to the other end. */
+#about-toggle {
+  border: none; background: none; color: inherit; padding: 0 6px; margin: 0 auto 0 -8px;
+  font-size: 1.15em; border-radius: 4px; cursor: pointer;
+}
+#about-toggle:hover, #about-toggle[aria-expanded=true] { background: var(--tint); }
+#about {
+  max-width: 60em; max-height: 45vh; overflow: auto; margin: 6px 0; padding: 2px 12px;
+  background: var(--tint); border-radius: 4px;
+}
+#about p { margin: 8px 0; }
+h2 { font-size: 1.05em; margin: 18px 0 6px; }
+input[type=search] { width: 24em; min-width: 8em; padding: 4px 8px; font: inherit; }
+button { font: inherit; padding: 4px 12px; }
+button.small { padding: 0 6px; font-size: 0.9em; margin-left: 8px; }
+.muted { color: GrayText; margin: 6px 0; }
+main { flex: 1; overflow: auto; padding: 6px 14px 14px; }
+
+/* The table: fixed layout, so each column is exactly the width it's given; the user
+   resizes them (spec §10), and wider than the window scrolls sideways. */
+table { border-collapse: collapse; table-layout: fixed; }
+#col-marker { width: 2.4em; }
+th {
+  text-align: left; font-weight: 600; position: sticky; top: 0; background: Canvas;
+  border-bottom: 1px solid var(--line); padding: 5px 8px; white-space: nowrap; overflow: hidden;
+  z-index: 1;
+}
+.resizer {
+  position: absolute; top: 0; right: 0; width: 7px; height: 100%; cursor: col-resize;
+  border-right: 1px solid var(--line);
+}
+.resizer:hover, .resizer.dragging { background: var(--mark); }
+body.resizing { cursor: col-resize; user-select: none; }
+td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; overflow: hidden; }
+tbody tr:hover { background: var(--tint); }
+td.marker { text-align: center; }
+td.name { font-family: monospace; white-space: nowrap; text-overflow: ellipsis; }
+td.name button.small { font: menu; font-size: 0.9em; }
+td.value { font-family: monospace; overflow-wrap: anywhere; }
+td.set-by { white-space: nowrap; text-overflow: ellipsis; color: GrayText; }
+.badge {
+  display: inline-block; margin-left: 8px; padding: 0 6px; border-radius: 4px;
+  border: 1px solid var(--line); font-family: initial; font-size: 0.85em; color: GrayText;
+  white-space: nowrap;
+}
+/* A part of a value that isn't known, in words: set apart by its shape and letters as well
+   as the tint, never by colour alone (spec §10). */
+.unknown {
+  font: menu; font-style: italic; border: 1px dashed GrayText; border-radius: 4px;
+  padding: 0 4px; margin: 0 1px; background: var(--tint);
+}
+.only-if { font: menu; margin-left: 8px; color: GrayText; }
+tr.changed td, tr.new td { background: var(--mark); }
+tr.shown td { outline: 2px solid Highlight; outline-offset: -2px; }
+
+/* A row opened: its stack, and a list's entries (spec §10). The deciding line is marked by
+   its words and weight as well as the tint, never by colour alone. */
+tbody tr.row { cursor: default; }
+button.disclosure {
+  border: none; background: none; padding: 0 2px; font: inherit; color: GrayText;
+  /* Room for the focus box, which is drawn outside the button, beside the name. */
+  margin: 0 7px 0 -2px; cursor: pointer;
+}
+tr.detail > td { background: var(--tint); padding: 4px 8px 10px 2.4em; }
+/* Its room is kept while nothing is open, so opening a row doesn't move it from under the
+   pointer. */
+#stack-order[hidden] { display: block; visibility: hidden; }
+ol.stack details { margin: 2px 0 2px 1.2em; color: GrayText; }
+tr.detail h3 { font-size: 0.95em; font-weight: 600; margin: 6px 0 4px; }
+ol.stack, ol.entries { margin: 0; padding-left: 1.6em; }
+ol.stack li, ol.entries li { margin: 2px 0; padding: 1px 4px; border-radius: 3px; }
+ol.stack li.decides { background: var(--mark); }
+ol.stack li.decides .role { font-weight: 600; }
+ol.stack li.overridden, ol.stack li.not-read { color: GrayText; }
+ol.stack li.marked, tr.detail li.marked { outline: 2px solid Highlight; }
+.place { margin-right: 10px; }
+.mono, code { font-family: monospace; overflow-wrap: anywhere; }
+.role, .via, .said { margin-left: 10px; }
+.via, .said { color: GrayText; }
+.mark { display: inline-block; width: 1.4em; text-align: center; }
+button.link {
+  border: none; background: none; padding: 0; margin-left: 10px; font: inherit;
+  color: LinkText; text-decoration: underline; cursor: pointer;
+}
+/* The form for a PATH folder (spec §10). */
+#path-form, .saved { max-width: 60em; margin: 6px 0 10px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 4px; background: Canvas; }
+#path-form label { font-weight: 600; }
+.path-line { margin: 6px 0; }
+#path-form input { width: 100%; padding: 4px 8px; font: inherit; font-family: monospace; }
+.path-buttons { display: flex; gap: 8px; }
+#path-form p, .saved p { margin: 8px 0 4px; }
+#path-form pre, .saved pre { margin: 4px 0 8px 1.4em; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+
+label.toggle { white-space: nowrap; }
+/* Its room is kept in By place, so the switch beside it doesn't move from under the pointer. */
+label.toggle[hidden] { display: block; visibility: hidden; }
+
+/* By name | By place: the one in view is marked by weight and an underline as well as the
+   tint, never by colour alone. */
+.switch { display: flex; white-space: nowrap; }
+.switch[hidden] { display: none; }
+.switch button {
+  border: 1px solid var(--line); background: none; color: inherit; border-radius: 4px 0 0 4px;
+}
+.switch button + button { border-left: none; border-radius: 0 4px 4px 0; }
+.switch button[aria-pressed=true] {
+  background: var(--mark); font-weight: 600; box-shadow: inset 0 -2px 0 Highlight;
+}
+
+/* By place: the files in reading order, each with its lines under it (spec §10). */
+ol.files, ol.lines { list-style: none; margin: 0; padding: 0; }
+ol.files > li { margin: 0; padding: 7px 0; border-bottom: 1px solid var(--line); }
+ol.files details { margin: 0; }
+ol.files details ol.files { margin-left: 1.2em; }
+ol.files summary { color: GrayText; }
+ol.lines { padding-left: 1.4em; }
+ol.lines li { margin: 3px 0; overflow-wrap: anywhere; }
+.path { font-family: monospace; }
+.file-head .path { font-weight: 600; }
+.owner {
+  display: inline-block; margin-left: 8px; padding: 0 6px; border-radius: 4px;
+  border: 1px solid var(--line); font-size: 0.85em; cursor: help;
+}
+.line { display: inline-block; min-width: 4.5em; margin-right: 8px; color: GrayText; }
+.reads { margin-right: 6px; }
+.setting { font-family: monospace; font-weight: 600; margin-right: 12px; }
+.not-read { color: GrayText; }
+#places h3 { font-size: 1em; font-weight: 600; margin: 12px 0 2px; }
+ul { margin: 4px 0; padding-left: 1.2em; }
+li { margin: 4px 0; }
+.grade { font-weight: 600; }
+details { margin-top: 14px; }
+footer {
+  display: flex; align-items: baseline; gap: 12px;
+  border-top: 1px solid var(--line); padding: 5px 14px; color: GrayText;
+}
+/* Wraps in a narrow window: the count at its end is always in view (spec §10). */
+#status { flex: 1; min-width: 0; }
+#app-about-open { flex: none; }
+
+/* About the app (spec §10). */
+#app-about {
+  width: 400px; max-width: 90vw; padding: 20px 24px 18px; text-align: center;
+  background: Canvas; color: CanvasText; border: 1px solid var(--line); border-radius: 8px;
+}
+#app-about::backdrop { background: rgb(0 0 0 / 35%); }
+#app-about h2 { font-size: 1.5em; font-weight: 600; margin: 6px 0 0; }
+#app-about p { margin: 6px 0; }
+#app-about .fine { font-size: 0.85em; }
+#app-about form { margin-top: 14px; }
+.app-about-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+#app-about-error { overflow-wrap: anywhere; user-select: text; }
+.error { border: 1px solid var(--line); padding: 8px; background: var(--tint); }
+.measure { position: absolute; visibility: hidden; white-space: nowrap; left: -10000px; top: 0; }
+
+/* Which computer (spec §10). */
+#computer { flex: none; max-width: 16em; }
+#server-form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 4px; }
+#server-form[hidden] { display: none; }
+#server-form input { width: 22em; padding: 4px 8px; font: inherit; font-family: monospace; }
+#server-form p { flex-basis: 100%; margin: 0; }
+#band {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin: 8px 0 4px; padding: 6px 12px; background: var(--mark); border-left: 4px solid Highlight;
+}
+#band[hidden] { display: none; }
+#band p { margin: 2px 0; }
+#band button { flex: none; }
+#trouble { max-width: 60em; }
+#trouble pre { white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+#trouble details { margin: 8px 0; }

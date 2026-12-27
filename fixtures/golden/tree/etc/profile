@@ -1,0 +1,2 @@
+export PATH=/usr/local/bin:/usr/bin:/bin
+for i in /etc/profile.d/*.sh; do . $i; done

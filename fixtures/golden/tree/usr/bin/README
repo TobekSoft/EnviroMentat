@@ -1,0 +1,1 @@
+Makes /usr/bin a folder in the golden tree, so the flat view shows a list entry that is there (spec §10, ✓).

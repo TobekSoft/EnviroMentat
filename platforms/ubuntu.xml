@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- How Ubuntu sets the environment, for EnviroMentat (spec §3). Describes, never computes. -->
+<platform id="ubuntu" name="Ubuntu" format="1">
+
+  <!-- All three must hold, or this manifest isn't used (§12) -->
+  <detect os-release-id="ubuntu" init="systemd" login-shell="/bin/bash"/>
+
+  <!-- Releases these rules were checked against; others run, labelled "not checked for <release>" -->
+  <checked release="24.04" how="real-machine" fixtures="fixtures/ubuntu"/>
+
+  <!-- bash -l: what a new terminal gets (§7.1) -->
+  <reader name="login-shell" format="shell">
+    <file path="/etc/profile"/>
+    <!-- /etc/profile's own loop; only *.sh, in the language's order (§7.1) -->
+    <glob path="/etc/profile.d/*.sh" order="language" if-file-mentions="/etc/profile.d"/>
+    <!-- bash reads only the first that exists; the others are shown as skipped -->
+    <first-existing>
+      <file path="~/.bash_profile"/>
+      <file path="~/.bash_login"/>
+      <file path="~/.profile"/>
+    </first-existing>
+  </reader>
+
+  <!-- bash in a new terminal window: not a login shell (§12). Only how-to uses it until M6 -->
+  <reader name="terminal-window" format="shell">
+    <!-- Debian's and Ubuntu's bash reads this first (bash(1), INVOCATION) -->
+    <file path="/etc/bash.bashrc"/>
+    <file path="~/.bashrc"/>
+  </reader>
+
+  <!-- pam_env at login; which services use it is per /etc/pam.d file, worked out at M6 (§12) -->
+  <reader name="pam">
+    <file path="/etc/security/pam_env.conf" format="pam-env-conf"/>
+    <file path="/etc/environment" format="pam-env"/>
+    <!-- Named by pam.d's envfile= option, not read by default -->
+    <file path="/etc/default/locale" format="pam-env" via="envfile"/>
+    <file path="~/.pam_environment" format="pam-env-conf"/>
+  </reader>
+
+  <!-- systemd's user manager (man environment.d) -->
+  <reader name="environment-d" format="environment-d">
+    <!-- One list sorted by file name across all folders; a name in a higher folder replaces
+         the same name lower down; a link to /dev/null turns it off. Highest first. -->
+    <merged-folders suffix=".conf">
+      <!-- Under the user manager's XDG_CONFIG_HOME -->
+      <config-home-folder path="environment.d"/>
+      <folder path="/etc/environment.d"/>
+      <folder path="/run/environment.d"/>
+      <folder path="/usr/local/lib/environment.d"/>
+      <folder path="/usr/lib/environment.d"/>
+    </merged-folders>
+    <!-- Programs that add settings no file shows -->
+    <runs-programs>
+      <folder path="/etc/systemd/user-environment-generators"/>
+      <folder path="/usr/local/lib/systemd/user-environment-generators"/>
+      <folder path="/usr/lib/systemd/user-environment-generators"/>
+      <!-- systemd's own: it reads the folders above -->
+      <reads-the-above path="/usr/lib/systemd/user-environment-generators/30-systemd-environment-d-generator"/>
+    </runs-programs>
+  </reader>
+</platform>

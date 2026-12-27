@@ -1,0 +1,39 @@
+#!/bin/sh
+# Stands in for ssh in the tests: no network. The test's folder, above the socket's, holds
+# what this "server" is like: `down`, `changed`, `known`, `key` (a key that works),
+# `many-keys` (more than it lets one login try),
+# `methods`, `password`, and its `home`. `log` gets a line for each call.
+for arg; do
+  case $arg in ControlPath=*) socket=${arg#ControlPath=};; esac
+  last=$arg
+done
+test=${socket%/*/*}
+export STAND_IN="$test"
+say() { echo "$1" >&2; exit 255; }
+
+case "$*" in
+*"-O exit"*) echo exit >>"$test/log"; rm -f "$socket"; exit 0;;
+*" -v "*) say "debug1: Server host key: ssh-ed25519 SHA256:made-up";;
+esac
+if [ "$last" != true ]; then
+  [ -e "$socket" ] || say "Connection closed"
+  echo ask >>"$test/log"
+  HOME="$test/home" exec sh -c "$last"
+fi
+
+[ ! -e "$test/down" ] || say "ssh: connect to host server port 22: Connection refused"
+[ ! -e "$test/changed" ] || say "@ WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED! @"
+case "$*" in
+*accept-new*) touch "$test/known";;
+*) [ -e "$test/known" ] || say "No ED25519 host key is known for server and you have requested strict checking.";;
+esac
+denied="sam@server: Permission denied ($(cat "$test/methods"))."
+case "$*" in
+*BatchMode=yes*) echo silent >>"$test/log"
+   [ ! -e "$test/many-keys" ] || say "Received disconnect from 192.0.2.1 port 22:2: Too many authentication failures"
+   [ -e "$test/key" ] || say "$denied";;
+*) case "$*" in *PubkeyAuthentication=no*) what=password;; *) what=passphrase;; esac
+   echo "$what" >>"$test/log"
+   [ "$("$SSH_ASKPASS" "sam@server's $what: ")" = right ] || say "$denied";;
+esac
+touch "$socket"

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>EnviroMentat</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Compiled from ../ts/ by build.rs (spec §4); a module script runs once the page is parsed. -->
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <!-- Every text here is filled in from the labels (gui.ftl) or the view: none is written
+       into the page, so a translation is a new Fluent file (spec §5). -->
+  <header>
+    <div class="topbar">
+      <!-- Which computer is shown (spec §10). -->
+      <select id="computer"></select>
+      <!-- Says whose view it is. -->
+      <h1 id="heading"></h1>
+      <button id="about-toggle" aria-expanded="false" aria-controls="about" hidden>ⓘ</button>
+      <!-- Two ways round the same files (spec §10). -->
+      <div class="switch" id="by" role="group" hidden>
+        <button id="by-name"></button><button id="by-place"></button>
+      </div>
+      <label class="toggle" id="show-stacks-toggle"><input type="checkbox" id="show-stacks"> <span id="show-stacks-label"></span></label>
+      <input type="search" id="search">
+      <button id="refresh"></button>
+    </div>
+    <!-- Adding a server to the list. -->
+    <form id="server-form" hidden>
+      <label for="server-name" id="server-label"></label>
+      <input type="text" id="server-name" spellcheck="false" autocomplete="off">
+      <button type="submit" id="server-add"></button>
+      <button type="button" id="server-cancel"></button>
+      <p id="server-refused" hidden></p>
+    </form>
+    <!-- Said for as long as a server is shown, so it's never taken for this computer. -->
+    <div id="band" hidden></div>
+    <!-- Where settings come from: folded at every start (spec §10). -->
+    <section id="about" hidden></section>
+    <p class="muted" id="not-shown"></p>
+  </header>
+
+  <main id="main">
+    <p class="error" id="error" hidden></p>
+    <!-- In place of everything below when no description of this distro fits (spec §12). -->
+    <section id="not-supported" hidden></section>
+    <!-- In place of a server's settings when they can't be shown (spec §7.4). -->
+    <section id="trouble" hidden></section>
+    <div id="flat">
+      <div id="places" hidden>
+        <p class="muted" id="matching-lines" hidden></p>
+        <div id="files"></div>
+      </div>
+      <div id="names">
+        <p class="muted" id="matching" hidden></p>
+        <p class="muted" id="stack-order" hidden></p>
+        <table id="table">
+          <colgroup>
+            <col id="col-marker"><col id="col-name"><col id="col-value"><col id="col-set-by">
+          </colgroup>
+          <thead>
+            <tr>
+              <th id="head-marker"></th>
+              <th data-column="name"><span id="head-name"></span><div class="resizer"></div></th>
+              <th data-column="value"><span id="head-value"></span><div class="resizer"></div></th>
+              <th data-column="set-by"><span id="head-set-by"></span><div class="resizer"></div></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p id="gone" hidden></p>
+
+      <section id="who-sees" hidden></section>
+      <section id="problems-section" hidden>
+        <h2 id="problems-heading"></h2>
+        <ul id="problems"></ul>
+        <details id="not-checked-section" hidden>
+          <summary id="not-checked-heading"></summary>
+          <ul id="not-checked"></ul>
+        </details>
+      </section>
+      <details id="notes-section" hidden>
+        <summary id="notes-heading"></summary>
+        <ul id="notes"></ul>
+      </details>
+    </div>
+  </main>
+
+  <footer>
+    <span id="status"></span>
+    <button id="app-about-open" class="link"></button>
+  </footer>
+
+  <!-- About the app (spec §10); the ⓘ's "about" above is where settings come from. -->
+  <dialog id="app-about" aria-labelledby="app-about-name">
+    <!-- Copied from icons/ by build.rs. -->
+    <img src="icon.png" width="128" height="128" alt="">
+    <h2 id="app-about-name"></h2>
+    <p class="muted" id="app-about-version"></p>
+    <p id="app-about-description"></p>
+    <p id="app-about-credit"></p>
+    <p id="app-about-copyright"></p>
+    <p class="fine muted" id="app-about-built-with"></p>
+    <p class="fine muted" id="app-about-licences"></p>
+    <div class="app-about-buttons">
+      <button id="app-about-report"></button>
+      <button id="app-about-suggest"></button>
+    </div>
+    <p class="fine muted" id="app-about-sending"></p>
+    <p class="error" id="app-about-error" role="alert" hidden></p>
+    <form method="dialog"><button id="app-about-close" autofocus></button></form>
+  </dialog>
+</body>
+</html>

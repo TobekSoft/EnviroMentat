@@ -1,0 +1,13 @@
+// Checks everything, writing nothing: the page, its tests, and the golden view against
+// the page's types (gen/ts/golden.ts, made by build.rs; spec §4).
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": ".",
+    // Vitest's own type files aren't ours to check.
+    "skipLibCheck": true
+  },
+  "include": ["ts/**/*.ts", "gen/ts/*.ts"],
+  "exclude": []
+}

@@ -1,0 +1,17 @@
+[package]
+name = "enviromentat-view"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+enviromentat-collect-local = { path = "../collect-local" }
+enviromentat-core = { path = "../core" }
+enviromentat-words = { path = "../words" }
+serde = { version = "1.0.230", features = ["derive"] }
+# For reading a saved view back (refresh against the last capture).
+serde_json = "1.0.157"
+
+[lints]
+workspace = true

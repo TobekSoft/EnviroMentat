@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=EnviroMentat
+GenericName=Environment Variable Viewer
+Comment=See your environment variables and why they have their values
+Exec=enviromentat-gui
+Icon=enviromentat
+Terminal=false
+Categories=System;
+Keywords=environment;variables;PATH;shell;profile;
+StartupWMClass=enviromentat-gui
